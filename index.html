@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ROCKING BURGERS | Las Hamburguesas más Rockeras de la CDMX</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;500;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "error-container": "#93000a",
+                    "on-tertiary-container": "#520049",
+                    "on-secondary-fixed": "#002022",
+                    "surface-container-low": "#1c1b1b",
+                    "surface-variant": "#353534",
+                    "on-secondary-container": "#00686f",
+                    "tertiary": "#fface8",
+                    "secondary-fixed": "#7df4ff",
+                    "tertiary-fixed-dim": "#fface8",
+                    "surface-bright": "#3a3939",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed-variant": "#840076",
+                    "primary": "#ff1a1a",
+                    "primary-fixed": "#ffdad8",
+                    "secondary-container": "#00eefc",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#92001e",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-fixed": "#3a0033",
+                    "outline-variant": "#5f3e3e",
+                    "surface-tint": "#ff1a1a",
+                    "inverse-primary": "#bf002a",
+                    "on-surface": "#e5e2e1",
+                    "surface-container": "#201f1f",
+                    "on-secondary-fixed-variant": "#004f54",
+                    "on-primary-container": "#5b000f",
+                    "error": "#ffb4ab",
+                    "surface": "#131313",
+                    "on-background": "#e5e2e1",
+                    "background": "#131313",
+                    "primary-fixed-dim": "#ff1a1a",
+                    "secondary": "#d3fbff",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#410008",
+                    "on-surface-variant": "#e9bcba",
+                    "on-secondary": "#00363a",
+                    "outline": "#af8786",
+                    "on-tertiary": "#5e0053",
+                    "tertiary-fixed": "#ffd7f0",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-container": "#ff24e4",
+                    "secondary-fixed-dim": "#00dbe9",
+                    "primary-container": "#ff1a1a",
+                    "on-error-container": "#ffdad6",
+                    "surface-dim": "#131313"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "64px",
+                    "section-gap": "80px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "label-caps": ["Space Grotesk"],
+                    "headline-lg": ["Anton"],
+                    "headline-lg-mobile": ["Anton"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "display-xl": ["Anton"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "150%", "fontWeight": "400"}],
+                    "label-caps": ["14px", {"lineHeight": "120%", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "100%", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["36px", {"lineHeight": "100%", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "160%", "fontWeight": "500"}],
+                    "display-xl": ["84px", {"lineHeight": "90%", "letterSpacing": "0.02em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+
+        .neon-red { box-shadow: 0 0 15px #ff1a1a, inset 0 0 5px #ff1a1a; border: 2px solid #ff1a1a; }
+        
+        .glow-text-red { text-shadow: 0 0 10px #ff1a1a; }
+
+        .bg-factory {
+            background-image: 
+                linear-gradient(rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.92)),
+                url('https://www.transparenttextures.com/patterns/dark-metal.png');
+        }
+
+        .bg-concert {
+            background-image: 
+                linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.85)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+        }
+
+        @keyframes jitter {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(1px, -1px); }
+            50% { transform: translate(-1px, 1px); }
+            75% { transform: translate(1px, 1px); }
+            100% { transform: translate(0,0); }
+        }
+
+        .hover-jitter:hover {
+            animation: jitter 0.1s infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .bg-grunge {
+            background: linear-gradient(rgba(10,10,10,0.95), rgba(10,10,10,0.95)), url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+    </style>
+</head>
+<body class="font-body-md">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 w-full z-50 flex flex-wrap justify-between items-center px-margin-mobile md:px-margin-desktop py-3 bg-surface/95 backdrop-blur-md border-b-2 border-primary shadow-[0_0_20px_rgba(255,26,26,0.4)] transition-all duration-300">
+<div class="flex items-center gap-3 cursor-pointer">
+<img alt="Rocking Burgers Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0daz-Q281NkTG1byqD8ksECgXUl94G_mC28FmK-q-N5OdLR1Top63hOjdAUGAKg6W2tvJuRjoP0mVq-ygh6Ph_h2_EvkrVacyCQqv1DeOVLwgYuKxogX1lY-pij8NAKF6MrWHSZaE9d9CiZp9jpOMzbRvgh3NikH-QJXdwqbKzng7IUd0DPY0vh0ZVAZjA_a_-YcJj6fC4cwGHRJJwqwsowcR7dtqpD9rryZucKCtItBN9EKzynUIG5jNMobDYynZ8o5jkXs6R-E"/>
+</div>
+<button id="mobile-menu-btn" class="md:hidden text-white p-2 focus:outline-none">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<div id="nav-links" class="w-full md:w-auto hidden md:flex flex-col md:flex-row gap-6 md:gap-8 items-center mt-4 md:mt-0 pb-4 md:pb-0">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-caps text-label-caps" href="#inicio">Inicio</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps" href="#menu">Menú</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps" href="#snacks">Snacks</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps" href="#bebidas">Bebidas</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps" href="#sucursales">Sucursales</a>
+<a href="https://wa.me/525523372367?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Rocking%20Burgers" target="_blank" class="md:hidden bg-primary text-on-primary px-6 py-2 font-label-caps text-label-caps hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_0_15px_#ff1a1a] font-bold uppercase tracking-wider inline-block text-center w-full">Order Now</a>
+</div>
+<a href="https://wa.me/525523372367?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Rocking%20Burgers" target="_blank" class="hidden md:inline-block bg-primary text-on-primary px-6 py-2 font-label-caps text-label-caps hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_0_15px_#ff1a1a] font-bold uppercase tracking-wider text-center">
+        Order Now
+    </a>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden bg-concert" id="inicio">
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="reveal">
+<div class="inline-block bg-primary text-white px-4 py-1 font-label-caps text-label-caps mb-6 -rotate-2 font-bold">
+                +$35 HAZ TU HAMBURGUESA DOBLE CARNE Y DOBLE QUESO
+            </div>
+<h1 class="font-display-xl text-[64px] md:text-display-xl text-white uppercase leading-none mb-6">
+                LAS HAMBURGUESAS <span class="text-primary glow-text-red italic">MÁS ROCKERAS</span> DE LA CDMX
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg opacity-80">
+                Sabor que retumba. Ingredientes premium y una actitud que rompe el escenario en cada mordida.
+            </p>
+<div class="flex flex-col sm:flex-row gap-6">
+<a class="bg-primary text-white px-10 py-4 font-headline-lg text-[24px] uppercase hover-jitter text-center shadow-[0_0_20px_rgba(255,26,26,0.3)]" href="#menu">Ver menú</a>
+<a class="border-2 border-white/20 text-white px-10 py-4 font-headline-lg text-[24px] uppercase hover:bg-white/10 transition-colors text-center" href="https://wa.me/525523372367?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Rocking%20Burgers" target="_blank">Pedir WhatsApp</a>
+</div>
+</div>
+<div class="relative reveal delay-200">
+<div class="absolute -top-10 -right-10 w-32 h-32 text-primary">
+<span class="material-symbols-outlined text-[120px] rotate-12 opacity-30">bolt</span>
+</div>
+<div class="relative z-10 neon-red p-2 bg-surface rotate-2">
+<img alt="Gourmet rock burger with melted cheese and industrial background" class="w-full aspect-square object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxqBZ75PD84KYw8UIMBhplI7iAYoXMKioiiqQmMNsCt9yzvMTK8ZSbVrbDq5AhR3-oxJjA8eg855XHIC3dD2yEYzsN4eIGBBv3102IAeuIi3kxkNtXu5KeIylsZlIhT6mBQPAo0MOoUEB9Ke2zP3sS8sCOaYrK29onxsQAmwuIb03su59vRiBb5PbB3i4-NiMQXtiUiwv9AOK2woZHRLdENKoH3MSSXWDCBSRNRDNTueRuw3LG4u__TrMw_HYsGgsQXRp_kxVwALk"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-white text-black p-6 font-headline-lg text-2xl -rotate-6 border-l-8 border-primary">
+                MÁS DE 20 OPCIONES
+            </div>
+</div>
+</div>
+</section>
+<!-- Value Prop -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-factory">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="reveal neon-red p-8 flex flex-col items-center text-center bg-surface-container-low hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-5xl mb-4">restaurant</span>
+<h3 class="font-headline-lg text-2xl mb-2 text-white uppercase">Fries included</h3>
+<p class="text-on-surface-variant text-sm">Todas nuestras hamburguesas vienen con papas a la francesa.</p>
+</div>
+<div class="reveal delay-100 neon-red p-8 flex flex-col items-center text-center bg-surface-container-low hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-5xl mb-4">location_on</span>
+<h3 class="font-headline-lg text-2xl mb-2 text-white uppercase">4 Branches</h3>
+<p class="text-on-surface-variant text-sm">Estamos cerca de ti en los puntos clave de la CDMX.</p>
+</div>
+<div class="reveal delay-200 neon-red p-8 flex flex-col items-center text-center bg-surface-container-low hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-primary text-5xl mb-4">star</span>
+<h3 class="font-headline-lg text-2xl mb-2 text-white uppercase">Unique Snacks</h3>
+<p class="text-on-surface-variant text-sm">Entradas diseñadas para abrir el apetito con actitud.</p>
+</div>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest" id="menu">
+<div class="mb-16 reveal">
+<div class="flex items-center gap-4 mb-4">
+<div class="h-1 flex-1 bg-primary"></div>
+<h2 class="font-display-xl text-primary text-6xl md:text-8xl uppercase glow-text-red">EL SETLIST</h2>
+<div class="h-1 flex-1 bg-primary"></div>
+</div>
+<p class="font-label-caps text-label-caps text-center tracking-[0.3em] text-on-surface-variant">NUESTRO MENÚ COMPLETO</p>
+</div>
+<!-- Hamburguesas -->
+<div class="mb-20">
+<h3 class="font-headline-lg text-4xl mb-8 text-white flex items-center gap-4">
+<span class="text-primary material-symbols-outlined">lunch_dining</span>
+            HAMBURGUESAS
+        </h3>
+<div class="menu-grid">
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">BEATLES</h4>
+<span class="font-headline-lg text-xl text-primary">$133</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">ROLLING</h4>
+<span class="font-headline-lg text-xl text-primary">$133</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">PEACE &amp; LOVE</h4>
+<span class="font-headline-lg text-xl text-primary">$137</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">DINOSAURS</h4>
+<span class="font-headline-lg text-xl text-primary">$133</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">KISS</h4>
+<span class="font-headline-lg text-xl text-primary">$137</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">GUNS N ROSES</h4>
+<span class="font-headline-lg text-xl text-primary">$141</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">GALA</h4>
+<span class="font-headline-lg text-xl text-primary">$147</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">ROCKABILLY</h4>
+<span class="font-headline-lg text-xl text-primary">$141</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">AC/DC</h4>
+<span class="font-headline-lg text-xl text-primary">$141</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">QUEEN</h4>
+<span class="font-headline-lg text-xl text-primary">$149</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">B-52'S</h4>
+<span class="font-headline-lg text-xl text-primary">$147</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface group-hover:text-primary">CERATI</h4>
+<span class="font-headline-lg text-xl text-primary">$155</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface-variant group-hover:text-tertiary text-tertiary">PINK FLOYD VEG</h4>
+<span class="font-headline-lg text-xl text-tertiary">$137</span>
+</div>
+</div>
+<div class="reveal border-b border-surface-variant pb-4 hover:border-primary transition-colors group">
+<div class="flex justify-between items-baseline">
+<h4 class="font-headline-lg text-2xl text-on-surface-variant group-hover:text-secondary-container text-secondary-container">WOODSTOCK VEGANA</h4>
+<span class="font-headline-lg text-xl text-secondary-container">$137</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secciones Combinadas -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<!-- Snacks & Alitas -->
+<div>
+<h3 class="font-headline-lg text-4xl mb-8 text-white flex items-center gap-4" id="snacks">
+<span class="text-tertiary material-symbols-outlined">tapas</span>
+                SNACKS &amp; ALITAS
+            </h3>
+<div class="space-y-6">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Nachos Chili</span><span class="font-bold text-tertiary">$104</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">El Tri (Sampler)</span><span class="font-bold text-tertiary">$125</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Dedos de Queso</span><span class="font-bold text-tertiary">$99</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Alitas (Clásicas, Hot, BBQ...)</span><span class="font-bold text-tertiary">$97</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Boneless</span><span class="font-bold text-tertiary">$99</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-4xl mt-16 mb-8 text-white flex items-center gap-4">
+<span class="text-secondary-container material-symbols-outlined">fastfood</span>
+                JOCHOS
+            </h3>
+<div class="space-y-6">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Sencillo</span><span class="font-bold text-secondary-container">$62</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Exploited (Doble salchicha)</span><span class="font-bold text-secondary-container">$125</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Harrison</span><span class="font-bold text-secondary-container">$112</span>
+</div>
+</div>
+</div>
+<!-- Bebidas & Ensaladas -->
+<div>
+<h3 class="font-headline-lg text-4xl mb-8 text-white flex items-center gap-4" id="bebidas">
+<span class="text-secondary-container material-symbols-outlined">local_bar</span>
+                BEBIDAS
+            </h3>
+<div class="space-y-6">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Aguas de Sabor (Jamaica, Pepino/Chía)</span><span class="font-bold text-secondary-container">$43</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Limonada</span><span class="font-bold text-secondary-container">$49</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Helado Flotante</span><span class="font-bold text-secondary-container">$72</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Chamoyada Rockera</span><span class="font-bold text-secondary-container">$89</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Pink Lemonade</span><span class="font-bold text-secondary-container">$73</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-4xl mt-16 mb-8 text-white flex items-center gap-4">
+<span class="text-primary material-symbols-outlined">eco</span>
+                ENSALADAS
+            </h3>
+<div class="space-y-6">
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Buffalo Chicken</span><span class="font-bold text-primary">$129</span>
+</div>
+<div class="flex justify-between border-b border-surface-variant pb-2">
+<span class="font-body-lg">Maiden (Cesar)</span><span class="font-bold text-primary">$129</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sucursales -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-grunge" id="sucursales">
+<h2 class="font-display-xl text-center mb-16 text-white uppercase glow-text-red">ENCUÉNTRANOS</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="reveal neon-red p-6 bg-surface-container-high">
+<h4 class="font-headline-lg text-2xl text-white mb-4">IMÁN</h4>
+<div class="mb-6 overflow-hidden border border-surface-variant rounded-lg">
+<iframe src="https://maps.google.com/maps?q=19.3146,-99.1636&z=16&output=embed" width="100%" height="200" style="border:0; border-radius:8px; filter: grayscale(30%) contrast(110%);" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a href="https://maps.app.goo.gl/y2M91tBFNcpDMsEw6" target="_blank" class="block text-center w-full py-3 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">Ver en Google Maps</a>
+</div>
+<div class="reveal delay-100 neon-red p-6 bg-surface-container-high">
+<h4 class="font-headline-lg text-2xl text-white mb-4">TAXQUEÑA</h4>
+<div class="mb-6 overflow-hidden border border-surface-variant rounded-lg">
+<iframe src="https://maps.google.com/maps?q=19.3500,-99.1400&z=16&output=embed" width="100%" height="200" style="border:0; border-radius:8px; filter: grayscale(30%) contrast(110%);" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a href="https://maps.app.goo.gl/8mNvqupaHX226qu28" target="_blank" class="block text-center w-full py-3 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">Ver en Google Maps</a>
+</div>
+<div class="reveal delay-200 neon-red p-6 bg-surface-container-high">
+<h4 class="font-headline-lg text-2xl text-white mb-4">SANTA ANA</h4>
+<div class="mb-6 overflow-hidden border border-surface-variant rounded-lg">
+<iframe src="https://maps.google.com/maps?q=19.3200,-99.1622&z=16&output=embed" width="100%" height="200" style="border:0; border-radius:8px; filter: grayscale(30%) contrast(110%);" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a href="https://maps.app.goo.gl/79GKdxjqnQhBzN2a8" target="_blank" class="block text-center w-full py-3 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">Ver en Google Maps</a>
+</div>
+<div class="reveal delay-300 neon-red p-6 bg-surface-container-high">
+<h4 class="font-headline-lg text-2xl text-white mb-4">XOCHIMILCO</h4>
+<div class="mb-6 overflow-hidden border border-surface-variant rounded-lg">
+<iframe src="https://maps.google.com/maps?q=19.2570,-99.1010&z=16&output=embed" width="100%" height="200" style="border:0; border-radius:8px; filter: grayscale(30%) contrast(110%);" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a href="https://maps.app.goo.gl/AwDEBfKE23zDZ3Th6" target="_blank" class="block text-center w-full py-3 border border-primary text-primary font-label-caps text-label-caps hover:bg-primary hover:text-white transition-all">Ver en Google Maps</a>
+</div>
+</div>
+</section>
+<!-- Order Now Banner -->
+<section class="py-24 bg-surface-container-high relative overflow-hidden bg-factory">
+<div class="relative z-10 px-margin-mobile text-center">
+<h2 class="font-display-xl text-white text-6xl md:text-[100px] mb-8 leading-none uppercase rotate-1 glow-text-red">¿Se te antojó?<br/>Pídelo ahorita.</h2>
+<a class="inline-flex items-center gap-4 bg-primary text-white border-4 border-primary px-12 py-6 font-headline-lg text-4xl hover:scale-105 transition-transform shadow-[0_0_40px_rgba(255,26,26,0.5)]" href="https://wa.me/525523372367?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Rocking%20Burgers" target="_blank">
+            PEDIR POR WHATSAPP
+            <span class="material-symbols-outlined text-4xl">send</span>
+</a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-section-gap px-margin-mobile md:px-margin-desktop border-t-4 border-primary/30 bg-factory">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-16">
+<div class="col-span-1 md:col-span-2">
+<div class="mb-6 flex items-center">
+<img alt="Rocking Burgers Logo" class="h-16 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0daz-Q281NkTG1byqD8ksECgXUl94G_mC28FmK-q-N5OdLR1Top63hOjdAUGAKg6W2tvJuRjoP0mVq-ygh6Ph_h2_EvkrVacyCQqv1DeOVLwgYuKxogX1lY-pij8NAKF6MrWHSZaE9d9CiZp9jpOMzbRvgh3NikH-QJXdwqbKzng7IUd0DPY0vh0ZVAZjA_a_-YcJj6fC4cwGHRJJwqwsowcR7dtqpD9rryZucKCtItBN9EKzynUIG5jNMobDYynZ8o5jkXs6R-E"/>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-sm mb-8 opacity-70">
+                Ingredientes extra tienen costo adicional. Precios sujetos a cambios sin previo aviso. Todas nuestras hamburguesas incluyen papas a la francesa.
+            </p>
+<div class="flex gap-6 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-3xl flex items-center justify-center" href="https://www.facebook.com/RockingBurgers/" target="_blank" rel="noopener noreferrer">
+    <svg fill="currentColor" viewBox="0 0 24 24" class="w-8 h-8"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-3xl flex items-center justify-center" href="https://www.instagram.com/rockingburgersmexico" target="_blank" rel="noopener noreferrer">
+    <svg fill="currentColor" viewBox="0 0 24 24" class="w-8 h-8"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-3xl flex items-center justify-center" href="https://www.tiktok.com/@rockingburgersmexico" target="_blank" rel="noopener noreferrer">
+    <svg fill="currentColor" viewBox="0 0 24 24" class="w-8 h-8"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.24-2.37.75-4.78 2.65-6.22 1.67-1.25 3.86-1.67 5.86-1.21V13.8c-1.3-.23-2.69-.11-3.83.6-1.12.69-1.85 1.91-1.93 3.23-.11 1.71 1.09 3.32 2.74 3.76 1.48.4 3.13.06 4.18-1.03 1.13-1.18 1.51-2.9 1.5-4.55.02-3.4.01-6.8.01-10.2.02-1.85.03-3.71.02-5.59z"></path></svg>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-6 uppercase font-bold">Sucursales</h5>
+<ul class="space-y-4 text-on-surface-variant font-body-md opacity-80">
+<li class="hover:text-primary cursor-pointer transition-colors">Taxqueña</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Imán</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Santa Ana</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Xochimilco</li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-caps text-label-caps text-primary mb-6 uppercase font-bold">Legal</h5>
+<ul class="space-y-4 text-on-surface-variant font-body-md opacity-80">
+<li class="hover:text-primary cursor-pointer transition-colors">Aviso de Privacidad</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Términos y Condiciones</li>
+<li class="hover:text-primary cursor-pointer transition-colors">Facturación</li>
+</ul>
+<div class="mt-8 flex gap-4 opacity-30 grayscale">
+<span class="material-symbols-outlined text-4xl">credit_card</span>
+<span class="material-symbols-outlined text-4xl">account_balance_wallet</span>
+<span class="material-symbols-outlined text-4xl">payments</span>
+</div>
+</div>
+</div>
+<div class="border-t border-surface-variant pt-8 text-center font-label-caps text-xs tracking-widest text-on-surface-variant opacity-40">
+        © 2026 ROCKING BURGERS. TODOS LOS DERECHOS RESERVADOS. PROHIBIDA LA COPIA PARCIAL O TOTAL DE ESTE CONTENIDO.
+    </div>
+</footer>
+<script>
+    // Scroll Reveal Logic
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Mobile Menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    
+    if(mobileBtn && navLinks) {
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('hidden');
+            navLinks.classList.toggle('flex');
+            const icon = mobileBtn.querySelector('span');
+            icon.textContent = navLinks.classList.contains('hidden') ? 'menu' : 'close';
+        });
+    }
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                if(navLinks && !navLinks.classList.contains('hidden') && window.innerWidth < 768) {
+                    navLinks.classList.add('hidden');
+                    navLinks.classList.remove('flex');
+                    if(mobileBtn) mobileBtn.querySelector('span').textContent = 'menu';
+                }
+            }
+        });
+    });
+</script>
+</body></html>
